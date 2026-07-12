@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+
+  <!-- 响应式网页必须添加 -->
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>项目视频展示平台</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- 手机端顶部导航 -->
+  <header class="mobile-header">
+    <h1>项目展示</h1>
+
+    <button
+      id="menuButton"
+      class="menu-button"
+      aria-label="打开菜单"
+    >
+      ☰
+    </button>
+  </header>
+
+  <div class="page-container">
+
+    <!-- 左侧菜单 -->
+    <aside id="sidebar" class="sidebar">
+
+      <div class="logo-area">
+        <h2>作品展示</h2>
+        <p>无人机控制系统</p>
+      </div>
+
+      <nav class="menu">
+
+        <button
+          class="menu-item active"
+          data-page="home"
+        >
+          首页
+        </button>
+
+        <button
+          class="menu-item"
+          data-page="video"
+        >
+          视频展示
+        </button>
+
+        <button
+          class="menu-item"
+          data-page="about"
+        >
+          项目介绍
+        </button>
+
+        <button
+          class="menu-item"
+          data-page="contact"
+        >
+          联系我们
+        </button>
+
+      </nav>
+
+    </aside>
+
+    <!-- 手机端菜单打开后的遮罩 -->
+    <div id="overlay" class="overlay"></div>
+
+    <!-- 右侧主要内容 -->
+    <main class="main-content">
+
+      <!-- 首页 -->
+      <section id="home" class="page-section active-section">
+
+        <div class="hero">
+
+          <div class="hero-text">
+            <span class="tag">项目成果展示</span>
+
+            <h1>
+              基于头部姿态与眨眼信号的
+              无人机双模控制系统
+            </h1>
+
+            <p>
+              本平台用于展示项目介绍、技术方案、
+              演示视频和相关成果。
+            </p>
+
+            <button
+              class="primary-button"
+              onclick="showPage('video')"
+            >
+              观看演示视频
+            </button>
+          </div>
+
+          <div class="hero-card">
+            <h3>系统特点</h3>
+
+            <ul>
+              <li>头部姿态识别</li>
+              <li>眨眼信号检测</li>
+              <li>无人机实时控制</li>
+              <li>双模交互方式</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- 视频展示页面 -->
+      <section id="video" class="page-section">
+
+        <div class="section-title">
+          <span>VIDEO</span>
+          <h2>项目演示视频</h2>
+          <p>点击下方视频卡片切换播放内容。</p>
+        </div>
+
+        <div class="video-layout">
+
+          <!-- 视频播放器 -->
+          <div class="video-player-card">
+
+            <video
+              id="mainVideo"
+              controls
+              playsinline
+              poster="images/cover1.jpg"
+            >
+              <source
+                id="videoSource"
+                src="videos/video1.mp4"
+                type="video/mp4"
+              >
+
+              当前浏览器不支持视频播放。
+            </video>
+
+            <div class="video-info">
+              <h3 id="videoTitle">系统整体演示</h3>
+
+              <p id="videoDescription">
+                展示无人机控制系统的完整操作流程。
+              </p>
+            </div>
+
+          </div>
+
+          <!-- 视频列表 -->
+          <div class="video-list">
+
+            <button
+              class="video-item active-video"
+              data-video="videos/video1.mp4"
+              data-poster="images/cover1.jpg"
+              data-title="系统整体演示"
+              data-description="展示无人机控制系统的完整操作流程。"
+            >
+              <img
+                src="images/cover1.jpg"
+                alt="系统整体演示视频封面"
+              >
+
+              <div>
+                <h4>系统整体演示</h4>
+                <p>完整操作流程</p>
+              </div>
+            </button>
+
+            <button
+              class="video-item"
+              data-video="videos/video2.mp4"
+              data-poster="images/cover2.jpg"
+              data-title="无人机控制演示"
+              data-description="展示头部姿态和眨眼信号控制效果。"
+            >
+              <img
+                src="images/cover2.jpg"
+                alt="无人机控制演示视频封面"
+              >
+
+              <div>
+                <h4>无人机控制演示</h4>
+                <p>控制效果展示</p>
+              </div>
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- 项目介绍页面 -->
+      <section id="about" class="page-section">
+
+        <div class="section-title">
+          <span>ABOUT</span>
+          <h2>项目介绍</h2>
+        </div>
+
+        <div class="info-grid">
+
+          <article class="info-card">
+            <h3>项目背景</h3>
+            <p>
+              针对传统无人机控制方式操作复杂、
+              特殊人群使用困难等问题，设计一种更加自然的控制方式。
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>核心技术</h3>
+            <p>
+              通过摄像头识别头部姿态和眨眼信号，
+              将识别结果转换为无人机控制指令。
+            </p>
+          </article>
+
+          <article class="info-card">
+            <h3>应用场景</h3>
+            <p>
+              可应用于辅助控制、无人机教学、
+              人机交互研究和智能设备控制等领域。
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- 联系页面 -->
+      <section id="contact" class="page-section">
+
+        <div class="section-title">
+          <span>CONTACT</span>
+          <h2>联系我们</h2>
+        </div>
+
+        <div class="contact-card">
+
+          <div>
+            <h3>项目团队</h3>
+            <p>欢迎交流项目技术和应用方案。</p>
+          </div>
+
+          <div class="contact-list">
+            <p>
+              <strong>邮箱：</strong>
+              example@email.com
+            </p>
+
+            <p>
+              <strong>学校：</strong>
+              请填写学校名称
+            </p>
+
+            <p>
+              <strong>团队：</strong>
+              请填写团队名称
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
